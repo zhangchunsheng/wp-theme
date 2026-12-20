@@ -1,0 +1,60 @@
+name: Release Luomor Theme
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package-and-release:
+    name: Package and publish release
+    runs-on: ubuntu-latest
+    env:
+      TAG_NAME: ${{ github.ref_name }}
+
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+
+      - name: Build theme ZIP
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${TAG_NAME#v}"
+          safe_version="${version//\//-}"
+          archive="luomor-${safe_version}.zip"
+          git archive --format=zip --prefix=luomor/ --output="$archive" HEAD
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Verify theme archive
+        shell: bash
+        env:
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        run: |
+          set -euo pipefail
+          unzip -t "$ARCHIVE"
+          unzip -p "$ARCHIVE" luomor/style.css | grep -q '^Theme Name:.*Luomor'
+
+      - name: Create release or update its ZIP asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG_NAME" > /dev/null 2>&1; then
+            gh release upload "$TAG_NAME" "$ARCHIVE" --clobber
+          else
+            gh release create "$TAG_NAME" "$ARCHIVE" \
+              --title "$TAG_NAME" \
+              --generate-notes \
+              --verify-tag
+          fi

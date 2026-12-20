@@ -56,6 +56,27 @@
 
 初始内容写入由 `lm_content_seeded` 选项防止重复执行。不会覆盖已有同 slug 内容。演示与下载链接均指向用户提供的 Wayu 项目。
 
+## GitHub Actions 自动发布
+
+推送任意 Git 标签都会触发 `.github/workflows/release.yml`，自动完成：
+
+1. 从该标签对应的已提交源码生成 ZIP，压缩包内顶层目录为 `luomor/`。
+2. 校验 ZIP 完整性及主题名称。
+3. 以标签名作为 Release 版本号和标题，自动生成发行说明并上传 ZIP。
+4. 工作流重复运行时，覆盖同一 Release 中的同名 ZIP 附件。
+
+发布示例：
+
+```bash
+# 发布前先更新 style.css 中的 Version，并提交、推送源码。
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+上述示例会创建版本 `v1.0.0`，并上传 `luomor-1.0.0.zip`。不带 `v` 前缀的标签也可以，例如标签 `1.0.0` 同样生成 `luomor-1.0.0.zip`。
+
+工作流使用 GitHub 内置的 `GITHUB_TOKEN`，无需单独配置 Release 密钥；仓库工作流权限需允许 `contents: write`。
+
 ## 后台使用
 
 ### 发布新主题

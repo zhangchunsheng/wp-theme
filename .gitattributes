@@ -1,0 +1,5 @@
+# 不将进入 WordPress 主题安装包的仓库维护文件打包。
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/dist export-ignore
