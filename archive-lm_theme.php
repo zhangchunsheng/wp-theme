@@ -2,7 +2,7 @@
 /**
  * 主题归档。
  *
- * @package Luomo
+ * @package Luomor
  */
 
 get_header();
@@ -13,23 +13,23 @@ $terms        = get_terms( array( 'taxonomy' => 'lm_theme_category', 'hide_empty
 	<header class="lm-archive-hero">
 		<div class="lm-container">
 			<?php lm_breadcrumbs(); ?>
-			<p class="lm-section-index"><?php esc_html_e( 'THEME COLLECTION', 'luomo' ); ?></p>
-			<h1><?php echo is_tax() ? esc_html( single_term_title( '', false ) ) : esc_html__( 'WordPress 主题', 'luomo' ); ?></h1>
-			<p><?php esc_html_e( '从内容展示到企业官网，查看每款主题的布局、运行环境、功能与更新记录。', 'luomo' ); ?></p>
+			<p class="lm-section-index"><?php esc_html_e( 'THEME COLLECTION', 'luomor' ); ?></p>
+			<h1><?php echo is_tax() ? esc_html( single_term_title( '', false ) ) : esc_html__( 'WordPress 主题', 'luomor' ); ?></h1>
+			<p><?php esc_html_e( '从内容展示到企业官网，查看每款主题的布局、运行环境、功能与更新记录。', 'luomor' ); ?></p>
 		</div>
 	</header>
 	<div class="lm-container lm-catalog-wrap">
 		<div class="lm-catalog-toolbar">
-			<nav class="lm-category-filter" aria-label="<?php esc_attr_e( '主题分类', 'luomo' ); ?>">
-				<a class="<?php echo is_post_type_archive() ? 'is-active' : ''; ?>" href="<?php echo esc_url( get_post_type_archive_link( 'lm_theme' ) ); ?>"><?php esc_html_e( '全部', 'luomo' ); ?></a>
+			<nav class="lm-category-filter" aria-label="<?php esc_attr_e( '主题分类', 'luomor' ); ?>">
+				<a class="<?php echo is_post_type_archive() ? 'is-active' : ''; ?>" href="<?php echo esc_url( get_post_type_archive_link( 'lm_theme' ) ); ?>"><?php esc_html_e( '全部', 'luomor' ); ?></a>
 				<?php if ( ! is_wp_error( $terms ) ) : foreach ( $terms as $term ) : ?><a class="<?php echo is_tax( 'lm_theme_category', $term->term_id ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo esc_html( $term->name ); ?><span><?php echo esc_html( $term->count ); ?></span></a><?php endforeach; endif; ?>
 			</nav>
 			<form class="lm-sort-form" method="get">
-				<label for="lm-sort"><?php esc_html_e( '排序', 'luomo' ); ?></label>
+				<label for="lm-sort"><?php esc_html_e( '排序', 'luomor' ); ?></label>
 				<select id="lm-sort" name="lm_sort" data-auto-submit>
-					<option value="latest" <?php selected( $current_sort, 'latest' ); ?>><?php esc_html_e( '最新发布', 'luomo' ); ?></option>
-					<option value="oldest" <?php selected( $current_sort, 'oldest' ); ?>><?php esc_html_e( '最早发布', 'luomo' ); ?></option>
-					<option value="title" <?php selected( $current_sort, 'title' ); ?>><?php esc_html_e( '名称排序', 'luomo' ); ?></option>
+					<option value="latest" <?php selected( $current_sort, 'latest' ); ?>><?php esc_html_e( '最新发布', 'luomor' ); ?></option>
+					<option value="oldest" <?php selected( $current_sort, 'oldest' ); ?>><?php esc_html_e( '最早发布', 'luomor' ); ?></option>
+					<option value="title" <?php selected( $current_sort, 'title' ); ?>><?php esc_html_e( '名称排序', 'luomor' ); ?></option>
 				</select>
 			</form>
 		</div>

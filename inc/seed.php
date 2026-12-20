@@ -2,7 +2,7 @@
 /**
  * 首次启用时创建 Wayu 主题、基础文档和导航。所有操作均可重复执行。
  *
- * @package Luomo
+ * @package Luomor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -97,7 +97,7 @@ function lm_seed_content() {
 				wp_set_post_terms( $theme->ID, array( (int) $term['term_id'] ), 'lm_theme_category', true );
 			}
 		}
-		lm_seed_attachment( $theme->ID, LUOMO_DIR . '/assets/images/wayu-preview.png', 'Wayu 主题预览' );
+		lm_seed_attachment( $theme->ID, LUOMOR_DIR . '/assets/images/wayu-preview.png', 'Wayu 主题预览' );
 	}
 
 	$doc = get_page_by_path( 'wayu-installation', OBJECT, 'lm_doc' );
@@ -154,6 +154,6 @@ function lm_seed_content() {
 		}
 	}
 
-	update_option( 'lm_content_seeded', LUOMO_VERSION );
+	update_option( 'lm_content_seeded', LUOMOR_VERSION );
 }
 add_action( 'after_switch_theme', 'lm_seed_content', 20 );

@@ -2,7 +2,7 @@
 /**
  * 轻量 SVG 图标，无第三方字体或 CDN 依赖。
  *
- * @package Luomo
+ * @package Luomor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

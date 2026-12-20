@@ -2,7 +2,7 @@
 /**
  * 普通页面。
  *
- * @package Luomo
+ * @package Luomor
  */
 get_header();
 while ( have_posts() ) : the_post();

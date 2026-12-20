@@ -2,7 +2,7 @@
 /**
  * 通用归档。
  *
- * @package Luomo
+ * @package Luomor
  */
 get_header();
 ?>

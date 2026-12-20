@@ -2,7 +2,7 @@
 <rect width="1200" height="900" fill="#fbf8ef"/>
 <circle cx="1050" cy="110" r="300" fill="none" stroke="#d7c69f" stroke-width="2"/>
 <circle cx="1050" cy="110" r="235" fill="none" stroke="#d7c69f" stroke-width="2" stroke-dasharray="4 12"/>
-<g transform="translate(80 66)"><circle cx="34" cy="34" r="32" fill="#b47716"/><circle cx="34" cy="34" r="23" fill="none" stroke="#fbf8ef" stroke-dasharray="2 3"/><path d="M18 39c8-1 10-11 16-24 7 9 12 17 20 19-7 14-26 17-36 5Z" fill="#fbf8ef"/><text x="82" y="34" fill="#28261f" font-family="Songti SC,SimSun,serif" font-size="30" font-weight="700">烙馍主题</text><text x="83" y="54" fill="#817c6f" font-family="sans-serif" font-size="10" letter-spacing="3">LUOMO THEME</text></g>
+<g transform="translate(80 66)"><circle cx="34" cy="34" r="32" fill="#b47716"/><circle cx="34" cy="34" r="23" fill="none" stroke="#fbf8ef" stroke-dasharray="2 3"/><path d="M18 39c8-1 10-11 16-24 7 9 12 17 20 19-7 14-26 17-36 5Z" fill="#fbf8ef"/><text x="82" y="34" fill="#28261f" font-family="Songti SC,SimSun,serif" font-size="30" font-weight="700">烙馍主题</text><text x="83" y="54" fill="#817c6f" font-family="sans-serif" font-size="10" letter-spacing="3">LUOMOR THEME</text></g>
 <text x="90" y="285" fill="#28261f" font-family="Songti SC,SimSun,serif" font-size="66" font-weight="700">好网站，从一张</text><text x="90" y="370" fill="#28261f" font-family="Songti SC,SimSun,serif" font-size="66" font-weight="700">好底子开始。</text>
 <text x="94" y="425" fill="#5d5a50" font-family="sans-serif" font-size="20">主题展示 · 使用文档 · 开源下载</text>
 <rect x="94" y="475" width="176" height="52" rx="8" fill="#b47716"/><text x="126" y="509" fill="#fff" font-family="sans-serif" font-size="17">浏览全部主题</text>

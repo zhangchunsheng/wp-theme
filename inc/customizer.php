@@ -2,7 +2,7 @@
 /**
  * 外观自定义设置。
  *
- * @package Luomo
+ * @package Luomor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,16 +13,16 @@ function lm_sanitize_checkbox( $value ) {
 	return (bool) $value;
 }
 
-function luomo_customize_register( $wp_customize ) {
+function luomor_customize_register( $wp_customize ) {
 	$wp_customize->add_panel(
 		'lm_panel',
 		array(
-			'title'       => __( '烙馍主题设置', 'luomo' ),
-			'description' => __( '配置首页、联系方式和页脚信息。', 'luomo' ),
+			'title'       => __( '烙馍主题设置', 'luomor' ),
+			'description' => __( '配置首页、联系方式和页脚信息。', 'luomor' ),
 			'priority'    => 30,
 		)
 	);
-	$wp_customize->add_section( 'lm_home', array( 'title' => __( '首页', 'luomo' ), 'panel' => 'lm_panel' ) );
+	$wp_customize->add_section( 'lm_home', array( 'title' => __( '首页', 'luomor' ), 'panel' => 'lm_panel' ) );
 
 	$home_fields = array(
 		'lm_hero_title' => array( '首屏标题', '好网站，从一张好底子开始。', 'text' ),
@@ -42,17 +42,17 @@ function luomo_customize_register( $wp_customize ) {
 		$wp_customize->add_control( $id, array( 'label' => $label, 'section' => 'lm_home', 'type' => 'checkbox' ) );
 	}
 	$wp_customize->add_setting( 'lm_accent_color', array( 'default' => '#b47716', 'sanitize_callback' => 'sanitize_hex_color' ) );
-	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'lm_accent_color', array( 'label' => __( '品牌强调色', 'luomo' ), 'section' => 'lm_home' ) ) );
+	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'lm_accent_color', array( 'label' => __( '品牌强调色', 'luomor' ), 'section' => 'lm_home' ) ) );
 
 	for ( $i = 1; $i <= 3; $i++ ) {
 		foreach ( array( 'title' => '标题', 'desc' => '介绍', 'url' => '链接' ) as $key => $label ) {
 			$id = "lm_service_{$i}_{$key}";
 			$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'url' === $key ? 'esc_url_raw' : ( 'desc' === $key ? 'sanitize_textarea_field' : 'sanitize_text_field' ) ) );
-			$wp_customize->add_control( $id, array( 'label' => sprintf( __( '服务 %1$d · %2$s', 'luomo' ), $i, $label ), 'section' => 'lm_home', 'type' => 'url' === $key ? 'url' : ( 'desc' === $key ? 'textarea' : 'text' ) ) );
+			$wp_customize->add_control( $id, array( 'label' => sprintf( __( '服务 %1$d · %2$s', 'luomor' ), $i, $label ), 'section' => 'lm_home', 'type' => 'url' === $key ? 'url' : ( 'desc' === $key ? 'textarea' : 'text' ) ) );
 		}
 	}
 
-	$wp_customize->add_section( 'lm_contact', array( 'title' => __( '联系与账户', 'luomo' ), 'panel' => 'lm_panel' ) );
+	$wp_customize->add_section( 'lm_contact', array( 'title' => __( '联系与账户', 'luomor' ), 'panel' => 'lm_panel' ) );
 	$contact_fields = array(
 		'lm_contact_email' => array( '联系邮箱', '', 'sanitize_email', 'email' ),
 		'lm_contact_qq'    => array( '联系 QQ', '', 'sanitize_text_field', 'text' ),
@@ -64,11 +64,11 @@ function luomo_customize_register( $wp_customize ) {
 		$wp_customize->add_control( $id, array( 'label' => $field[0], 'section' => 'lm_contact', 'type' => $field[3] ) );
 	}
 	$wp_customize->add_setting( 'lm_wechat_qr', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'lm_wechat_qr', array( 'label' => __( '微信二维码', 'luomo' ), 'section' => 'lm_contact', 'mime_type' => 'image' ) ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'lm_wechat_qr', array( 'label' => __( '微信二维码', 'luomor' ), 'section' => 'lm_contact', 'mime_type' => 'image' ) ) );
 	$wp_customize->add_setting( 'lm_account_page', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( 'lm_account_page', array( 'label' => __( '账户页面', 'luomo' ), 'section' => 'lm_contact', 'type' => 'dropdown-pages' ) );
+	$wp_customize->add_control( 'lm_account_page', array( 'label' => __( '账户页面', 'luomor' ), 'section' => 'lm_contact', 'type' => 'dropdown-pages' ) );
 
-	$wp_customize->add_section( 'lm_legal', array( 'title' => __( '页脚与备案', 'luomo' ), 'panel' => 'lm_panel' ) );
+	$wp_customize->add_section( 'lm_legal', array( 'title' => __( '页脚与备案', 'luomor' ), 'panel' => 'lm_panel' ) );
 	$legal_fields = array(
 		'lm_icp'       => array( 'ICP 备案号', '', 'sanitize_text_field', 'text' ),
 		'lm_icp_url'   => array( 'ICP 备案链接', 'https://beian.miit.gov.cn/', 'esc_url_raw', 'url' ),
@@ -84,4 +84,4 @@ function luomo_customize_register( $wp_customize ) {
 		$wp_customize->add_control( $id, array( 'label' => $field[0], 'section' => 'lm_legal', 'type' => $field[3] ) );
 	}
 }
-add_action( 'customize_register', 'luomo_customize_register' );
+add_action( 'customize_register', 'luomor_customize_register' );

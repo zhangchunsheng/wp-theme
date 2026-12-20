@@ -2,23 +2,23 @@
 /**
  * 主题与文档内容类型、后台字段。
  *
- * @package Luomo
+ * @package Luomor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function luomo_register_content_types() {
+function luomor_register_content_types() {
 	register_post_type(
 		'lm_theme',
 		array(
 			'labels' => array(
-				'name'          => __( '主题', 'luomo' ),
-				'singular_name' => __( '主题', 'luomo' ),
-				'add_new_item'  => __( '添加主题', 'luomo' ),
-				'edit_item'     => __( '编辑主题', 'luomo' ),
-				'all_items'     => __( '全部主题', 'luomo' ),
+				'name'          => __( '主题', 'luomor' ),
+				'singular_name' => __( '主题', 'luomor' ),
+				'add_new_item'  => __( '添加主题', 'luomor' ),
+				'edit_item'     => __( '编辑主题', 'luomor' ),
+				'all_items'     => __( '全部主题', 'luomor' ),
 			),
 			'public'        => true,
 			'has_archive'   => 'themes',
@@ -33,7 +33,7 @@ function luomo_register_content_types() {
 		'lm_theme_category',
 		'lm_theme',
 		array(
-			'labels'            => array( 'name' => __( '主题分类', 'luomo' ), 'singular_name' => __( '主题分类', 'luomo' ) ),
+			'labels'            => array( 'name' => __( '主题分类', 'luomor' ), 'singular_name' => __( '主题分类', 'luomor' ) ),
 			'public'            => true,
 			'hierarchical'      => true,
 			'show_admin_column' => true,
@@ -45,11 +45,11 @@ function luomo_register_content_types() {
 		'lm_doc',
 		array(
 			'labels' => array(
-				'name'          => __( '文档', 'luomo' ),
-				'singular_name' => __( '文档', 'luomo' ),
-				'add_new_item'  => __( '添加文档', 'luomo' ),
-				'edit_item'     => __( '编辑文档', 'luomo' ),
-				'all_items'     => __( '全部文档', 'luomo' ),
+				'name'          => __( '文档', 'luomor' ),
+				'singular_name' => __( '文档', 'luomor' ),
+				'add_new_item'  => __( '添加文档', 'luomor' ),
+				'edit_item'     => __( '编辑文档', 'luomor' ),
+				'all_items'     => __( '全部文档', 'luomor' ),
 			),
 			'public'        => true,
 			'has_archive'   => 'docs',
@@ -64,7 +64,7 @@ function luomo_register_content_types() {
 		'lm_doc_category',
 		'lm_doc',
 		array(
-			'labels'            => array( 'name' => __( '文档分类', 'luomo' ), 'singular_name' => __( '文档分类', 'luomo' ) ),
+			'labels'            => array( 'name' => __( '文档分类', 'luomor' ), 'singular_name' => __( '文档分类', 'luomor' ) ),
 			'public'            => true,
 			'hierarchical'      => true,
 			'show_admin_column' => true,
@@ -73,14 +73,14 @@ function luomo_register_content_types() {
 		)
 	);
 }
-add_action( 'init', 'luomo_register_content_types' );
+add_action( 'init', 'luomor_register_content_types' );
 
-function luomo_theme_meta_box() {
-	add_meta_box( 'lm-theme-settings', __( '主题发布信息', 'luomo' ), 'luomo_render_theme_meta_box', 'lm_theme', 'normal', 'high' );
+function luomor_theme_meta_box() {
+	add_meta_box( 'lm-theme-settings', __( '主题发布信息', 'luomor' ), 'luomor_render_theme_meta_box', 'lm_theme', 'normal', 'high' );
 }
-add_action( 'add_meta_boxes_lm_theme', 'luomo_theme_meta_box' );
+add_action( 'add_meta_boxes_lm_theme', 'luomor_theme_meta_box' );
 
-function luomo_render_theme_meta_box( $post ) {
+function luomor_render_theme_meta_box( $post ) {
 	wp_nonce_field( 'lm_save_theme_meta', 'lm_theme_meta_nonce' );
 	$fields = array(
 		'version'         => array( '当前版本', 'text', '例如：0.0.22' ),
@@ -105,14 +105,14 @@ function luomo_render_theme_meta_box( $post ) {
 		echo '></p>';
 	}
 	$features = lm_get_theme_meta( $post->ID, 'features' );
-	echo '<p><label for="lm_features"><strong>' . esc_html__( '功能特性（每行一条）', 'luomo' ) . '</strong></label><br>';
-	echo '<textarea class="widefat" rows="8" id="lm_features" name="lm_features" placeholder="标题|功能说明|图标名称">' . esc_textarea( $features ) . '</textarea><br><small>' . esc_html__( '图标可用：layout、moon、zap、users、heart、code、palette、smartphone、shield、book。', 'luomo' ) . '</small></p>';
+	echo '<p><label for="lm_features"><strong>' . esc_html__( '功能特性（每行一条）', 'luomor' ) . '</strong></label><br>';
+	echo '<textarea class="widefat" rows="8" id="lm_features" name="lm_features" placeholder="标题|功能说明|图标名称">' . esc_textarea( $features ) . '</textarea><br><small>' . esc_html__( '图标可用：layout、moon、zap、users、heart、code、palette、smartphone、shield、book。', 'luomor' ) . '</small></p>';
 	$changelog = lm_get_theme_meta( $post->ID, 'changelog' );
-	echo '<p><label for="lm_changelog"><strong>' . esc_html__( '更新记录（每行一条）', 'luomo' ) . '</strong></label><br>';
+	echo '<p><label for="lm_changelog"><strong>' . esc_html__( '更新记录（每行一条）', 'luomor' ) . '</strong></label><br>';
 	echo '<textarea class="widefat" rows="6" id="lm_changelog" name="lm_changelog" placeholder="版本|日期|更新说明">' . esc_textarea( $changelog ) . '</textarea></p></div>';
 }
 
-function luomo_save_theme_meta( $post_id ) {
+function luomor_save_theme_meta( $post_id ) {
 	if ( ! isset( $_POST['lm_theme_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['lm_theme_meta_nonce'] ) ), 'lm_save_theme_meta' ) ) {
 		return;
 	}
@@ -141,16 +141,16 @@ function luomo_save_theme_meta( $post_id ) {
 		update_post_meta( $post_id, '_lm_edd_download_id', absint( wp_unslash( $_POST['lm_edd_download_id'] ) ) );
 	}
 }
-add_action( 'save_post_lm_theme', 'luomo_save_theme_meta' );
+add_action( 'save_post_lm_theme', 'luomor_save_theme_meta' );
 
-function luomo_theme_admin_columns( $columns ) {
-	$columns['lm_version'] = __( '版本', 'luomo' );
-	$columns['lm_price']   = __( '价格', 'luomo' );
+function luomor_theme_admin_columns( $columns ) {
+	$columns['lm_version'] = __( '版本', 'luomor' );
+	$columns['lm_price']   = __( '价格', 'luomor' );
 	return $columns;
 }
-add_filter( 'manage_lm_theme_posts_columns', 'luomo_theme_admin_columns' );
+add_filter( 'manage_lm_theme_posts_columns', 'luomor_theme_admin_columns' );
 
-function luomo_theme_admin_column_values( $column, $post_id ) {
+function luomor_theme_admin_column_values( $column, $post_id ) {
 	if ( 'lm_version' === $column ) {
 		echo esc_html( lm_get_theme_version( $post_id ) );
 	}
@@ -158,4 +158,4 @@ function luomo_theme_admin_column_values( $column, $post_id ) {
 		echo wp_kses_post( lm_theme_price_html( $post_id ) );
 	}
 }
-add_action( 'manage_lm_theme_posts_custom_column', 'luomo_theme_admin_column_values', 10, 2 );
+add_action( 'manage_lm_theme_posts_custom_column', 'luomor_theme_admin_column_values', 10, 2 );

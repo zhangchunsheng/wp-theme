@@ -2,7 +2,7 @@
 /**
  * Easy Digital Downloads 集成。EDD 未启用时不影响免费主题展示。
  *
- * @package Luomo
+ * @package Luomor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,7 +34,7 @@ function lm_edd_purchase_link( $post_id ) {
 			'download_id' => $download_id,
 			'price'       => false,
 			'direct'      => false,
-			'text'        => __( '加入购物车', 'luomo' ),
+			'text'        => __( '加入购物车', 'luomor' ),
 			'style'       => 'button',
 			'class'       => 'lm-button lm-button-primary lm-button-full',
 		)
