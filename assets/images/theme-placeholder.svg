@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" viewBox="0 0 880 660" role="img" aria-labelledby="title desc">
+<title id="title">WordPress 主题预览占位图</title><desc id="desc">烙馍主题的圆形品牌图形与浏览器线框</desc>
+<rect width="880" height="660" fill="#f1ead9"/>
+<circle cx="670" cy="100" r="210" fill="none" stroke="#d8c9a8" stroke-width="2"/>
+<circle cx="670" cy="100" r="160" fill="none" stroke="#d8c9a8" stroke-dasharray="4 9"/>
+<rect x="105" y="105" width="670" height="450" rx="18" fill="#fffdf8" stroke="#c8bfae"/>
+<path d="M105 153h670" stroke="#ded7c8"/>
+<circle cx="135" cy="130" r="5" fill="#b87555"/><circle cx="153" cy="130" r="5" fill="#c7a45e"/><circle cx="171" cy="130" r="5" fill="#7e9674"/>
+<rect x="140" y="195" width="280" height="24" rx="4" fill="#b47716" opacity=".8"/>
+<rect x="140" y="240" width="360" height="13" rx="4" fill="#ded7c8"/>
+<rect x="140" y="266" width="320" height="13" rx="4" fill="#ded7c8"/>
+<rect x="140" y="315" width="130" height="42" rx="7" fill="#b47716"/>
+<circle cx="640" cy="355" r="95" fill="#f1dfb5"/>
+<path d="M590 370c30-5 38-52 55-95 28 37 45 62 65 72-25 54-85 65-120 23Z" fill="#b47716"/>
+<path d="M140 410h650M140 455h650" stroke="#ded7c8"/>
+</svg>

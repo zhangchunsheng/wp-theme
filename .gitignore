@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/
+dist/
+*.zip
+*.tar.gz
+.env
+.wp-now/
+playwright-report/
+test-results/

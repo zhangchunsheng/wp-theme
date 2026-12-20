@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.0/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "palette": [
+        { "slug": "wheat-paper", "name": "麦香米白", "color": "#fbf8ef" },
+        { "slug": "baked-gold", "name": "烙饼金", "color": "#b47716" },
+        { "slug": "warm-clay", "name": "暖陶棕", "color": "#6d4b2a" },
+        { "slug": "ink", "name": "墨色", "color": "#28261f" },
+        { "slug": "sage", "name": "灰绿", "color": "#64705b" },
+        { "slug": "white", "name": "纸白", "color": "#fffdf8" }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "rem", "em", "%", "vw"]
+    },
+    "typography": {
+      "fluid": true,
+      "fontSizes": [
+        { "slug": "small", "name": "小", "size": "13px" },
+        { "slug": "medium", "name": "正文", "size": "16px" },
+        { "slug": "large", "name": "大", "size": "24px" },
+        { "slug": "x-large", "name": "标题", "size": "40px" }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#fbf8ef",
+      "text": "#28261f"
+    },
+    "spacing": {
+      "blockGap": "1.5rem"
+    },
+    "typography": {
+      "lineHeight": "1.8"
+    },
+    "elements": {
+      "link": {
+        "color": { "text": "#81500e" }
+      }
+    }
+  }
+}
