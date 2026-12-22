@@ -105,7 +105,7 @@ function luomor_archive_query( $query ) {
 		return;
 	}
 
-	if ( $query->is_post_type_archive( 'lm_theme' ) || $query->is_tax( 'lm_theme_category' ) ) {
+	if ( $query->is_post_type_archive( array( 'lm_theme', 'lm_plugin' ) ) || $query->is_tax( array( 'lm_theme_category', 'lm_plugin_category' ) ) ) {
 		$query->set( 'posts_per_page', 12 );
 		$sort = isset( $_GET['lm_sort'] ) ? sanitize_key( wp_unslash( $_GET['lm_sort'] ) ) : 'latest';
 		if ( 'title' === $sort ) {
@@ -124,13 +124,13 @@ function luomor_archive_query( $query ) {
 	}
 
 	if ( $query->is_search() && empty( $_GET['post_type'] ) ) {
-		$query->set( 'post_type', array( 'post', 'page', 'lm_theme', 'lm_doc' ) );
+		$query->set( 'post_type', array( 'post', 'page', 'lm_theme', 'lm_plugin', 'lm_doc' ) );
 	}
 }
 add_action( 'pre_get_posts', 'luomor_archive_query' );
 
 function luomor_body_classes( $classes ) {
-	if ( is_singular( 'lm_theme' ) ) {
+	if ( is_singular( array( 'lm_theme', 'lm_plugin' ) ) ) {
 		$classes[] = 'lm-single-product';
 	}
 	if ( ! is_active_sidebar( 'sidebar-blog' ) ) {

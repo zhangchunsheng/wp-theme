@@ -5,7 +5,7 @@
  * @package Luomor
  */
 
-$faqs = lm_default_faqs();
+$faqs = lm_default_faqs( is_singular( array( 'lm_theme', 'lm_plugin' ) ) ? get_the_ID() : 0 );
 if ( ! $faqs ) {
 	return;
 }

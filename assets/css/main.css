@@ -207,7 +207,7 @@ html[data-theme="dark"] .lm-theme-dark-icon { display: inline; }
 .lm-griddle-ring span:nth-child(1) { top: 40px; left: 60px; }
 .lm-griddle-ring span:nth-child(2) { right: 22px; bottom: 130px; width: 5px; height: 5px; }
 .lm-griddle-ring span:nth-child(3) { bottom: 8px; left: 150px; width: 6px; height: 6px; }
-.lm-showcase-note { position: absolute; z-index: 3; right: -22px; bottom: 0; width: 220px; padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--surface-strong); box-shadow: var(--shadow-small); }
+.lm-showcase-note { position: absolute; z-index: 3; right: -22px; bottom: 0; width: 250px; padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--surface-strong); box-shadow: var(--shadow-small); }
 .lm-showcase-note span, .lm-showcase-note small { display: block; color: var(--muted); font-size: 11px; }
 .lm-showcase-note strong { display: block; margin: 3px 0 5px; font-family: var(--font-display); font-size: 23px; }
 
@@ -239,6 +239,7 @@ html[data-theme="dark"] .lm-theme-dark-icon { display: inline; }
 .lm-accordion-panel { padding: 0 32px 22px 53px; }
 .lm-accordion-panel p { margin: 0; color: var(--ink-soft); font-size: 14px; }
 .lm-themes-section { background: var(--paper); }
+.lm-plugins-section { background: var(--surface); }
 .lm-theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
 .lm-theme-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .2s ease, box-shadow .2s ease, transform .25s ease; }
 .lm-theme-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-small); transform: translateY(-5px); }
@@ -656,7 +657,7 @@ html[data-theme="dark"] .lm-theme-dark-icon { display: inline; }
 	.lm-hero-actions .lm-button { flex: 1 1 180px; }
 	.lm-hero-showcase { padding: 15px 0 50px; }
 	.lm-griddle-ring { right: -140px; }
-	.lm-showcase-note { right: -4px; width: 200px; padding: 15px 18px; }
+	.lm-showcase-note { right: -4px; width: 220px; padding: 15px 18px; }
 	.lm-section-heading h2, .lm-faq-heading h2, .lm-wordpress-copy h2 { font-size: 34px; }
 	.lm-featured-image { padding: 15px 15px 35px; }
 	.lm-theme-grid, .lm-service-grid { grid-template-columns: 1fr; }

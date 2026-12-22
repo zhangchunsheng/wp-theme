@@ -1,6 +1,6 @@
 <?php
 /**
- * 主题与文档内容类型、后台字段。
+ * 主题、插件与文档内容类型、后台字段。
  *
  * @package Luomor
  */
@@ -42,6 +42,37 @@ function luomor_register_content_types() {
 		)
 	);
 	register_post_type(
+		'lm_plugin',
+		array(
+			'labels' => array(
+				'name'          => __( '插件', 'luomor' ),
+				'singular_name' => __( '插件', 'luomor' ),
+				'add_new_item'  => __( '添加插件', 'luomor' ),
+				'edit_item'     => __( '编辑插件', 'luomor' ),
+				'all_items'     => __( '全部插件', 'luomor' ),
+			),
+			'public'        => true,
+			'has_archive'   => 'plugins',
+			'menu_icon'     => 'dashicons-admin-plugins',
+			'menu_position' => 21,
+			'rewrite'       => array( 'slug' => 'plugins', 'with_front' => false ),
+			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
+			'show_in_rest'  => true,
+		)
+	);
+	register_taxonomy(
+		'lm_plugin_category',
+		'lm_plugin',
+		array(
+			'labels'            => array( 'name' => __( '插件分类', 'luomor' ), 'singular_name' => __( '插件分类', 'luomor' ) ),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array( 'slug' => 'plugin-category', 'with_front' => false ),
+		)
+	);
+	register_post_type(
 		'lm_doc',
 		array(
 			'labels' => array(
@@ -75,10 +106,12 @@ function luomor_register_content_types() {
 }
 add_action( 'init', 'luomor_register_content_types' );
 
-function luomor_theme_meta_box() {
-	add_meta_box( 'lm-theme-settings', __( '主题发布信息', 'luomor' ), 'luomor_render_theme_meta_box', 'lm_theme', 'normal', 'high' );
+function luomor_product_meta_box( $post ) {
+	$is_plugin = isset( $post->post_type ) && 'lm_plugin' === $post->post_type;
+	add_meta_box( 'lm-theme-settings', $is_plugin ? __( '插件发布信息', 'luomor' ) : __( '主题发布信息', 'luomor' ), 'luomor_render_theme_meta_box', $is_plugin ? 'lm_plugin' : 'lm_theme', 'normal', 'high' );
 }
-add_action( 'add_meta_boxes_lm_theme', 'luomor_theme_meta_box' );
+add_action( 'add_meta_boxes_lm_theme', 'luomor_product_meta_box' );
+add_action( 'add_meta_boxes_lm_plugin', 'luomor_product_meta_box' );
 
 function luomor_render_theme_meta_box( $post ) {
 	wp_nonce_field( 'lm_save_theme_meta', 'lm_theme_meta_nonce' );
@@ -142,6 +175,7 @@ function luomor_save_theme_meta( $post_id ) {
 	}
 }
 add_action( 'save_post_lm_theme', 'luomor_save_theme_meta' );
+add_action( 'save_post_lm_plugin', 'luomor_save_theme_meta' );
 
 function luomor_theme_admin_columns( $columns ) {
 	$columns['lm_version'] = __( '版本', 'luomor' );
@@ -149,6 +183,7 @@ function luomor_theme_admin_columns( $columns ) {
 	return $columns;
 }
 add_filter( 'manage_lm_theme_posts_columns', 'luomor_theme_admin_columns' );
+add_filter( 'manage_lm_plugin_posts_columns', 'luomor_theme_admin_columns' );
 
 function luomor_theme_admin_column_values( $column, $post_id ) {
 	if ( 'lm_version' === $column ) {
@@ -159,3 +194,4 @@ function luomor_theme_admin_column_values( $column, $post_id ) {
 	}
 }
 add_action( 'manage_lm_theme_posts_custom_column', 'luomor_theme_admin_column_values', 10, 2 );
+add_action( 'manage_lm_plugin_posts_custom_column', 'luomor_theme_admin_column_values', 10, 2 );

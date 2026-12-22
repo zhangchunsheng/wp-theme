@@ -5,7 +5,7 @@
  * @package Luomor
  */
 $post_type = get_post_type();
-$labels    = array( 'post' => __( '文章', 'luomor' ), 'page' => __( '页面', 'luomor' ), 'lm_theme' => __( '主题', 'luomor' ), 'lm_doc' => __( '文档', 'luomor' ) );
+$labels    = array( 'post' => __( '文章', 'luomor' ), 'page' => __( '页面', 'luomor' ), 'lm_theme' => __( '主题', 'luomor' ), 'lm_plugin' => __( '插件', 'luomor' ), 'lm_doc' => __( '文档', 'luomor' ) );
 ?>
 <article <?php post_class( 'lm-post-card' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?><a class="lm-post-card-image" href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?></a><?php endif; ?>

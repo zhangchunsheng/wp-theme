@@ -26,8 +26,8 @@ function luomor_customize_register( $wp_customize ) {
 
 	$home_fields = array(
 		'lm_hero_title' => array( '首屏标题', '好网站，从一张好底子开始。', 'text' ),
-		'lm_hero_desc'  => array( '首屏介绍', '烙馍主题专注于发现与分享好用的 WordPress 主题。从设计、功能到文档，让每一次建站都有清晰的起点。', 'textarea' ),
-		'lm_footer_about' => array( '页脚品牌介绍', '独立开发，开放分享。这里收录持续维护、文档清晰的 WordPress 主题。', 'textarea' ),
+		'lm_hero_desc'  => array( '首屏介绍', '烙馍主题专注于发现与分享好用的 WordPress 主题与插件。从设计、功能到文档，让每一次建站都有清晰的起点。', 'textarea' ),
+		'lm_footer_about' => array( '页脚品牌介绍', '独立开发，开放分享。这里收录持续维护、文档清晰的 WordPress 主题与插件。', 'textarea' ),
 	);
 	foreach ( $home_fields as $id => $field ) {
 		$wp_customize->add_setting(

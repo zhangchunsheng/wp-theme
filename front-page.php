@@ -18,7 +18,7 @@ $featured_host = $featured_demo ? wp_parse_url( $featured_demo, PHP_URL_HOST ) :
 					<a class="lm-release-pill" href="<?php echo esc_url( get_permalink( $featured ) ); ?>"><span></span><?php echo esc_html( sprintf( __( '%1$s · v%2$s', 'luomor' ), get_the_title( $featured ), lm_get_theme_version( $featured->ID ) ) ); ?><?php echo lm_icon( 'arrow-right', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<?php endif; ?>
 				<h1><?php echo esc_html( get_theme_mod( 'lm_hero_title', '好网站，从一张好底子开始。' ) ); ?></h1>
-				<p class="lm-hero-desc"><?php echo esc_html( get_theme_mod( 'lm_hero_desc', '烙馍主题专注于发现与分享好用的 WordPress 主题。从设计、功能到文档，让每一次建站都有清晰的起点。' ) ); ?></p>
+				<p class="lm-hero-desc"><?php echo esc_html( get_theme_mod( 'lm_hero_desc', '烙馍主题专注于发现与分享好用的 WordPress 主题与插件。从设计、功能到文档，让每一次建站都有清晰的起点。' ) ); ?></p>
 				<div class="lm-hero-actions">
 					<a class="lm-button lm-button-primary" href="<?php echo esc_url( get_post_type_archive_link( 'lm_theme' ) ); ?>"><?php esc_html_e( '浏览全部主题', 'luomor' ); ?><?php echo lm_icon( 'arrow-right', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<?php if ( $featured && $featured_demo ) : ?>
@@ -26,7 +26,7 @@ $featured_host = $featured_demo ? wp_parse_url( $featured_demo, PHP_URL_HOST ) :
 					<?php endif; ?>
 				</div>
 				<ul class="lm-hero-assurances">
-					<li><?php echo lm_icon( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( '开源可维护', 'luomor' ); ?></li>
+					<li><?php echo lm_icon( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( '源码可查看', 'luomor' ); ?></li>
 					<li><?php echo lm_icon( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( '桌面与移动端适配', 'luomor' ); ?></li>
 					<li><?php echo lm_icon( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( '文档与更新入口清晰', 'luomor' ); ?></li>
 				</ul>
@@ -87,6 +87,19 @@ $featured_host = $featured_demo ? wp_parse_url( $featured_demo, PHP_URL_HOST ) :
 			<div class="lm-theme-grid">
 				<?php foreach ( $themes as $theme_post ) : get_template_part( 'template-parts/theme-card', null, array( 'post' => $theme_post ) ); endforeach; ?>
 			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php $plugins = get_posts( array( 'post_type' => 'lm_plugin', 'post_status' => 'publish', 'posts_per_page' => 3 ) ); ?>
+	<?php if ( $plugins ) : ?>
+	<section class="lm-section lm-plugins-section">
+		<div class="lm-container">
+			<div class="lm-section-heading lm-heading-split">
+				<div><p class="lm-section-index"><?php esc_html_e( '插件扩展', 'luomor' ); ?></p><h2><?php esc_html_e( '为主题补齐更多能力', 'luomor' ); ?></h2></div>
+				<a class="lm-text-link lm-link-with-icon" href="<?php echo esc_url( get_post_type_archive_link( 'lm_plugin' ) ); ?>"><?php esc_html_e( '查看全部插件', 'luomor' ); ?><?php echo lm_icon( 'arrow-right', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+			</div>
+			<div class="lm-theme-grid"><?php foreach ( $plugins as $plugin_post ) : get_template_part( 'template-parts/theme-card', null, array( 'post' => $plugin_post ) ); endforeach; ?></div>
 		</div>
 	</section>
 	<?php endif; ?>

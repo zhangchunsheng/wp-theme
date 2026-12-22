@@ -1,6 +1,6 @@
 <?php
 /**
- * 首次启用时创建 Wayu 主题、基础文档和导航。所有操作均可重复执行。
+ * 创建内置产品、基础文档和导航。所有内容按 slug 检查，可重复执行。
  *
  * @package Luomor
  */
@@ -41,72 +41,118 @@ function lm_seed_attachment( $post_id, $source, $title ) {
 	}
 }
 
+function lm_seed_product( $post_type, $slug, $args ) {
+	$product = get_page_by_path( $slug, OBJECT, $post_type );
+	if ( ! $product ) {
+		$product_id = wp_insert_post(
+			array(
+				'post_type'    => $post_type,
+				'post_status'  => 'publish',
+				'post_name'    => $slug,
+				'post_title'   => $args['title'],
+				'post_excerpt' => $args['excerpt'],
+				'post_content' => $args['content'],
+			)
+		);
+		if ( ! is_wp_error( $product_id ) ) {
+			$product = get_post( $product_id );
+		}
+	}
+	if ( ! $product || is_wp_error( $product ) ) {
+		return null;
+	}
+
+	foreach ( $args['meta'] as $key => $value ) {
+		if ( ! metadata_exists( 'post', $product->ID, '_lm_' . $key ) ) {
+			update_post_meta( $product->ID, '_lm_' . $key, $value );
+		}
+	}
+
+	$taxonomy = 'lm_plugin' === $post_type ? 'lm_plugin_category' : 'lm_theme_category';
+	$term     = term_exists( $args['category'], $taxonomy );
+	if ( ! $term ) {
+		$term = wp_insert_term( $args['category'], $taxonomy, array( 'slug' => $args['category_slug'] ) );
+	}
+	if ( ! is_wp_error( $term ) ) {
+		$existing_terms = wp_get_post_terms( $product->ID, $taxonomy, array( 'fields' => 'ids' ) );
+		if ( ! is_wp_error( $existing_terms ) && empty( $existing_terms ) ) {
+			wp_set_post_terms( $product->ID, array( (int) $term['term_id'] ), $taxonomy, true );
+		}
+	}
+	lm_seed_attachment( $product->ID, LUOMOR_DIR . '/assets/images/' . $args['image'], $args['title'] . ' 预览' );
+	return $product;
+}
+
 function lm_seed_content() {
-	if ( get_option( 'lm_content_seeded' ) ) {
+	if ( LUOMOR_VERSION === get_option( 'lm_content_seeded' ) ) {
 		return;
 	}
 
-	$theme = get_page_by_path( 'wayu', OBJECT, 'lm_theme' );
-	if ( ! $theme ) {
-		$content = '<p>Wayu（蛙鱼）是一款自适应多风格 WordPress 主题，在博客、CMS 与企业网站之间提供统一的浏览体验。</p>'
-			. '<h2>让内容保持清晰</h2><p>三种布局适配不同的网站形态，响应式侧边栏与移动端样式让文章、页面和导航在各种屏幕上保持可读。</p>'
-			. '<h2>浏览更连贯</h2><p>支持白天、暗黑与跟随系统模式，全局无刷新加载、首页加载更多、评论 Ajax 加载与图片懒加载，减少不必要的等待。</p>'
-			. '<h2>从写作到运营</h2><p>内置前台用户中心、SEO、阅读统计、文章多级目录、代码复制、点赞、打赏、海报分享，以及页面模板、短代码、小工具、广告位、友情链接和公告。</p>'
-			. '<h2>按需要扩展</h2><p>支持第三方登录、验证码、SMTP、DPlayer、Twemoji 和 Gutenberg 提示框区块。AI、Live2D、音乐与页面动效均可按需启用，不使用的功能不必进入你的日常流程。</p>';
-		$theme_id = wp_insert_post(
-			array(
-				'post_type'    => 'lm_theme',
-				'post_status'  => 'publish',
-				'post_name'    => 'wayu',
-				'post_title'   => 'Wayu（蛙鱼）',
-				'post_excerpt' => '一款支持白天与黑夜模式、无刷新加载和多种布局的高颜值自适应 WordPress 主题。',
-				'post_content' => $content,
-			)
-		);
-		if ( ! is_wp_error( $theme_id ) ) {
-			$theme = get_post( $theme_id );
-		}
-	}
+	$theme = lm_seed_product(
+		'lm_theme',
+		'wayu',
+		array(
+			'title'         => 'Wayu（蛙鱼）',
+			'excerpt'       => '一款支持白天与黑夜模式、无刷新加载和多种布局的高颜值自适应 WordPress 主题。',
+			'content'       => '<p>Wayu（蛙鱼）是一款自适应多风格 WordPress 主题，在博客、CMS 与企业网站之间提供统一的浏览体验。</p><h2>让内容保持清晰</h2><p>三种布局适配不同的网站形态，响应式侧边栏与移动端样式让文章、页面和导航在各种屏幕上保持可读。</p><h2>浏览更连贯</h2><p>支持白天、暗黑与跟随系统模式，全局无刷新加载、首页加载更多、评论 Ajax 加载与图片懒加载，减少不必要的等待。</p><h2>从写作到运营</h2><p>内置前台用户中心、SEO、阅读统计、文章多级目录、代码复制、点赞、打赏、海报分享，以及页面模板、短代码、小工具、广告位、友情链接和公告。</p><h2>按需要扩展</h2><p>支持第三方登录、验证码、SMTP、DPlayer、Twemoji 和 Gutenberg 提示框区块。AI、Live2D、音乐与页面动效均可按需启用，不使用的功能不必进入你的日常流程。</p>',
+			'meta'          => array(
+				'version'        => '0.0.22', 'price' => '0', 'demo_url' => 'https://wayu.luomor.com/',
+				'download_url'   => 'https://github.com/zhangchunsheng/wordpress-theme-wayu/releases',
+				'repository_url' => 'https://github.com/zhangchunsheng/wordpress-theme-wayu',
+				'docs_url'       => 'https://github.com/zhangchunsheng/wordpress-theme-wayu#readme',
+				'wp_requires'    => '6.0+', 'php_requires' => '7.4+', 'license' => 'GPL-3.0',
+				'features'       => "三种网站布局|博客、CMS 与企业首页自由切换，适配不同内容形态。|layout\n白天与黑夜|支持浅色、暗黑及跟随系统模式，配色可独立设置。|moon\n连贯浏览体验|全局无刷新加载、首页加载更多与评论 Ajax 加载。|zap\n前台用户中心|提供登录、注册、找回密码和多种第三方登录方式。|users\n内容互动与分享|点赞、打赏、海报生成、邮件通知与分享工具。|heart\n丰富的扩展能力|SEO、目录、短代码、小工具、广告位与自定义页面模板。|code",
+				'changelog'      => '0.0.22||当前收录版本。完整版本说明请查看 GitHub Releases。',
+			),
+			'category'      => '博客主题', 'category_slug' => 'blog', 'image' => 'wayu-preview.png',
+		)
+	);
 
-	if ( $theme && ! is_wp_error( $theme ) ) {
-		$meta = array(
-			'version'        => '0.0.22',
-			'price'          => '0',
-			'demo_url'       => 'https://wayu.luomor.com/',
-			'download_url'   => 'https://github.com/zhangchunsheng/wordpress-theme-wayu/releases',
-			'repository_url' => 'https://github.com/zhangchunsheng/wordpress-theme-wayu',
-			'docs_url'       => 'https://github.com/zhangchunsheng/wordpress-theme-wayu#readme',
-			'wp_requires'    => '6.0+',
-			'php_requires'   => '7.4+',
-			'license'        => 'GPL-3.0',
-			'features'       => "三种网站布局|博客、CMS 与企业首页自由切换，适配不同内容形态。|layout\n白天与黑夜|支持浅色、暗黑及跟随系统模式，配色可独立设置。|moon\n连贯浏览体验|全局无刷新加载、首页加载更多与评论 Ajax 加载。|zap\n前台用户中心|提供登录、注册、找回密码和多种第三方登录方式。|users\n内容互动与分享|点赞、打赏、海报生成、邮件通知与分享工具。|heart\n丰富的扩展能力|SEO、目录、短代码、小工具、广告位与自定义页面模板。|code",
-			'changelog'      => '0.0.22||当前收录版本。完整版本说明请查看 GitHub Releases。',
-		);
-		foreach ( $meta as $key => $value ) {
-			if ( ! metadata_exists( 'post', $theme->ID, '_lm_' . $key ) ) {
-				update_post_meta( $theme->ID, '_lm_' . $key, $value );
-			}
-		}
-		$term = term_exists( '博客主题', 'lm_theme_category' );
-		if ( ! $term ) {
-			$term = wp_insert_term( '博客主题', 'lm_theme_category', array( 'slug' => 'blog' ) );
-		}
-		if ( ! is_wp_error( $term ) ) {
-			$existing_terms = wp_get_post_terms( $theme->ID, 'lm_theme_category', array( 'fields' => 'ids' ) );
-			if ( ! is_wp_error( $existing_terms ) && empty( $existing_terms ) ) {
-				wp_set_post_terms( $theme->ID, array( (int) $term['term_id'] ), 'lm_theme_category', true );
-			}
-		}
-		lm_seed_attachment( $theme->ID, LUOMOR_DIR . '/assets/images/wayu-preview.png', 'Wayu 主题预览' );
-	}
+	lm_seed_product(
+		'lm_theme',
+		'hanwang',
+		array(
+			'title'         => 'Hanwang（汉王）',
+			'excerpt'       => '适用于个人博客和新闻杂志网站的 WordPress 主题，包含完整前台模板、用户中心与后台设置。',
+			'content'       => '<p>Hanwang（汉王）面向个人博客与新闻杂志网站，由 Peter Zhang 开发，以完整的内容展示、阅读互动和站点运营工具覆盖日常建站流程。</p><h2>围绕阅读组织内容</h2><p>支持首页置顶文章轮播、分类模块、网格与博客列表，以及多种分页方式。文章页包含标签、分享、二维码、图片灯箱和上下篇导航。</p><h2>完整的前台与用户功能</h2><p>提供评论回复、点赞、社交分享、登录注册、验证码、找回密码、头像与资料管理，以及前台投稿和文章管理。</p><h2>灵活的外观与运营设置</h2><p>支持固定导航、暗黑模式、自定义配色、网页特效、社交工具、悬浮客服、友情链接、备案号与广告位设置。</p><h2>运行依赖</h2><p>Hanwang 依赖 Huoshao（火烧）插件，需要 WordPress 6.8 或更高版本、PHP 7.4 或更高版本，以及支持 session_start() 的 PHP 环境。启用前请先安装并激活 Huoshao。</p>',
+			'meta'          => array(
+				'version'        => '1.0.0', 'price' => '0',
+				'download_url'   => 'https://github.com/zhangchunsheng/wordpress-theme-hanwang/releases',
+				'repository_url' => 'https://github.com/zhangchunsheng/wordpress-theme-hanwang',
+				'docs_url'       => 'https://github.com/zhangchunsheng/wordpress-theme-hanwang#readme',
+				'wp_requires'    => '6.8+', 'php_requires' => '7.4+', 'license' => '见项目仓库',
+				'features'       => "响应式阅读布局|移动导航、全站搜索、网格/博客列表与多种分页方式。|smartphone\n首页内容模块|置顶文章轮播、分类模块与可配置的文章展示。|layout\n文章阅读工具|阅读量、评论、点赞、分享、二维码、灯箱和上下篇导航。|book\n丰富页面模板|页面、标签汇总、点赞文章、全宽页面和评论页面模板。|file\n前台用户中心|登录注册、验证码、资料管理、投稿与文章管理。|users\n外观与运营设置|暗黑模式、自定义配色、社交工具、客服、广告与备案设置。|palette",
+				'changelog'      => '1.0.0||当前收录版本。完整版本说明请查看 GitHub Releases。',
+			),
+			'category'      => '博客与杂志', 'category_slug' => 'blog-magazine', 'image' => 'hanwang-preview.jpg',
+		)
+	);
+
+	lm_seed_product(
+		'lm_plugin',
+		'huoshao',
+		array(
+			'title'         => 'Huoshao（火烧）',
+			'excerpt'       => 'WordPress 优化与二次开发基础插件，提供开发框架、后台组件、优化工具及可按需启用的扩展。',
+			'content'       => '<p>Huoshao（火烧）是一款 WordPress 优化与二次开发基础插件，将常用函数、数据模型、字段组件、后台框架、路由接口和优化组件放在统一的命名体系下。</p><h2>开发与后台组件</h2><p>提供数据模型、字段渲染、选项与 Meta 管理，以及后台菜单、Tab、List Table、表单、弹窗、AJAX、REST 路由、定时作业和远程请求封装。</p><h2>优化与云服务</h2><p>后台包含优化设置、功能增强、文章与缩略图设置、CDN 加速、样式定制、Cron 管理和系统信息。CDN 组件包含多种云存储与远程图片处理适配代码。</p><h2>按需启用扩展</h2><p>扩展覆盖文章目录、相关文章、用户角色、SEO、SMTP、简码、阅读量、文章复制、类型转换、移动主题、链接跳转与推测加载等场景。</p><h2>使用注意</h2><p>建议先在测试站点验证，再部署到生产环境。不要与其他基于同一源码的插件同时激活；启用文章浏览等扩展时，也应避免功能重复。旧命名体系的配置不会自动迁移，升级前请备份数据库。</p>',
+			'meta'          => array(
+				'version'        => '0.0.1', 'price' => '0',
+				'download_url'   => 'https://github.com/zhangchunsheng/wordpress-plugin-huoshao/releases',
+				'repository_url' => 'https://github.com/zhangchunsheng/wordpress-plugin-huoshao',
+				'docs_url'       => 'https://github.com/zhangchunsheng/wordpress-plugin-huoshao#readme',
+				'wp_requires'    => '6.8+', 'php_requires' => '7.4+', 'license' => 'GPLv2 or later',
+				'features'       => "统一开发基础|常用函数、数据模型、字段组件与选项/Meta 管理。|code\n后台管理框架|菜单、Tab、List Table、表单、弹窗和系统信息组件。|layout\n路由与任务接口|封装 AJAX、REST 路由、Cron 定时作业和远程请求。|refresh\n优化与 CDN|对象缓存、静态资源 CDN、云存储和远程图片处理适配。|zap\n按需功能扩展|SEO、SMTP、目录、相关文章、用户角色、跳转等扩展可选启用。|grid\n编辑器与翻译|支持古腾堡侧边栏、弹窗组件及中文翻译域。|book",
+				'changelog'      => '0.0.1||当前收录版本。完整历史更新记录请查看项目 readme.txt 与 Releases。',
+			),
+			'category'      => '优化与开发', 'category_slug' => 'optimization', 'image' => 'huoshao-preview.png',
+		)
+	);
 
 	$doc = get_page_by_path( 'wayu-installation', OBJECT, 'lm_doc' );
 	if ( ! $doc ) {
 		$doc_id = wp_insert_post(
 			array(
-				'post_type'    => 'lm_doc',
-				'post_status'  => 'publish',
-				'post_name'    => 'wayu-installation',
+				'post_type'    => 'lm_doc', 'post_status' => 'publish', 'post_name' => 'wayu-installation',
 				'post_title'   => 'Wayu 安装与使用指南',
 				'post_excerpt' => '下载安装包、启用主题、检查运行环境，并找到后续更新与问题反馈入口。',
 				'post_content' => '<h2>环境要求</h2><p>WordPress 6.0 或更高版本，PHP 7.4 或更高版本。Node.js 仅在开发构建时需要。</p><h2>安装步骤</h2><ol><li>从项目的 Releases 页面下载对应版本的 Wayu 安装包。</li><li>进入 WordPress 后台的“外观 → 主题 → 添加 → 上传主题”。</li><li>上传 ZIP 安装包，安装并启用 Wayu。</li></ol><p>GitHub 自动生成的 Source code 压缩包是源码快照，不是主题安装包。安装前请备份网站和数据库。</p><h2>更多配置</h2><p>白天/黑夜、布局、用户中心、SEO、页面效果和其他扩展均可在主题设置中按需配置。完整功能说明以 Wayu 项目的 README 与使用文档为准。</p><h2>更新与反馈</h2><p>更新前备份文件和数据库。遇到问题请在 GitHub Issues 中提供环境版本和复现步骤，不要提交敏感信息。</p>',
@@ -138,7 +184,7 @@ function lm_seed_content() {
 
 	$locations = get_theme_mod( 'nav_menu_locations', array() );
 	if ( empty( $locations['primary'] ) ) {
-		$menu = wp_get_nav_menu_object( '烙馍主导航' );
+		$menu    = wp_get_nav_menu_object( '烙馍主导航' );
 		$menu_id = $menu ? $menu->term_id : wp_create_nav_menu( '烙馍主导航' );
 		if ( ! is_wp_error( $menu_id ) && ! $menu ) {
 			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => '首页', 'menu-item-url' => home_url( '/' ), 'menu-item-status' => 'publish' ) );
@@ -154,6 +200,32 @@ function lm_seed_content() {
 		}
 	}
 
+	$primary_menu = isset( $locations['primary'] ) ? (int) $locations['primary'] : 0;
+	if ( $primary_menu ) {
+		$plugin_url   = get_post_type_archive_link( 'lm_plugin' );
+		$menu_items   = wp_get_nav_menu_items( $primary_menu );
+		$plugin_added = false;
+		if ( is_array( $menu_items ) ) {
+			foreach ( $menu_items as $item ) {
+				if ( untrailingslashit( $item->url ) === untrailingslashit( $plugin_url ) ) {
+					$plugin_added = true;
+					break;
+				}
+			}
+		}
+		if ( ! $plugin_added ) {
+			wp_update_nav_menu_item( $primary_menu, 0, array( 'menu-item-title' => 'WordPress 插件', 'menu-item-url' => $plugin_url, 'menu-item-position' => 3, 'menu-item-status' => 'publish' ) );
+		}
+	}
+
 	update_option( 'lm_content_seeded', LUOMOR_VERSION );
+	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'lm_seed_content', 20 );
+
+function lm_maybe_seed_content() {
+	if ( LUOMOR_VERSION !== get_option( 'lm_content_seeded' ) ) {
+		lm_seed_content();
+	}
+}
+add_action( 'admin_init', 'lm_maybe_seed_content', 20 );

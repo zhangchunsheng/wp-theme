@@ -11,7 +11,7 @@
 		<div class="lm-footer-grid">
 			<div class="lm-footer-brand">
 				<a class="lm-footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( get_bloginfo( 'name' ) ); ?><span>烙馍主题</span></a>
-				<p><?php echo esc_html( get_theme_mod( 'lm_footer_about', '独立开发，开放分享。这里收录持续维护、文档清晰的 WordPress 主题。' ) ); ?></p>
+				<p><?php echo esc_html( get_theme_mod( 'lm_footer_about', '独立开发，开放分享。这里收录持续维护、文档清晰的 WordPress 主题与插件。' ) ); ?></p>
 				<?php if ( is_active_sidebar( 'sidebar-footer' ) ) : dynamic_sidebar( 'sidebar-footer' ); endif; ?>
 			</div>
 			<div class="lm-footer-column">

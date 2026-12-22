@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LUOMOR_VERSION', '1.0.0' );
+define( 'LUOMOR_VERSION', '1.1.0' );
 define( 'LUOMOR_DIR', get_template_directory() );
 define( 'LUOMOR_URI', get_template_directory_uri() );
 

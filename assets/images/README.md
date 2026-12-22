@@ -7,6 +7,16 @@
 - 处理：从原始 1200×900 PNG 裁切为 880×660，用于主题卡片和详情预览；没有修改截图中的网站内容。
 - 用途：首次启用烙馍主题时导入为 Wayu 的特色图片。
 
+## `hanwang-preview.jpg`
+
+- 来源：https://github.com/zhangchunsheng/wordpress-theme-hanwang/blob/master/screenshot.jpg
+- 原项目：Hanwang（汉王），许可信息以项目仓库为准。
+- 处理：保留原始 1200×900 JPEG，用于主题卡片和详情预览。
+
+## `huoshao-preview.svg` 与 `huoshao-preview.png`
+
+烙馍主题为 Huoshao（火烧）制作的原创后台示意图，不代表插件真实后台截图。PNG 为 880×660。
+
 ## `theme-placeholder.svg`
 
 烙馍主题的原创占位图，供没有特色图片的新主题使用。
