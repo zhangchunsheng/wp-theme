@@ -8,7 +8,7 @@ $required = array(
 	'archive-lm_theme.php', 'single-lm_theme.php', 'archive-lm_plugin.php', 'single-lm_plugin.php',
 	'taxonomy-lm_plugin_category.php', 'archive-lm_doc.php', 'single-lm_doc.php',
 	'assets/css/main.css', 'assets/js/main.js', 'assets/images/wayu-preview.png',
-	'assets/images/hanwang-preview.jpg', 'assets/images/huoshao-preview.png',
+	'assets/images/hanwang-preview.jpg', 'assets/images/huoshao-preview.png', 'assets/images/hancode-preview.png',
 	'assets/images/theme-placeholder.svg', 'screenshot.png',
 );
 $errors = array();

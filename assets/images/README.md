@@ -17,6 +17,10 @@
 
 烙馍主题为 Huoshao（火烧）制作的原创后台示意图，不代表插件真实后台截图。PNG 为 880×660。
 
+## `hancode-preview.svg` 与 `hancode-preview.png`
+
+烙馍主题为 Hancode（彭城汉码）制作的原创代码管理界面示意图，不代表插件真实后台截图。PNG 为 880×660。
+
 ## `theme-placeholder.svg`
 
 烙馍主题的原创占位图，供没有特色图片的新主题使用。

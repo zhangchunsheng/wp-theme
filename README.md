@@ -1,8 +1,8 @@
 # 烙馍主题（Luomor）
 
-一个用于展示、发布和下载 WordPress 主题与插件的中文 WordPress 主题。功能结构参考主题展示/数字下载网站，页面设计、代码与文案独立实现。目前内置 **Wayu（蛙鱼）**、**Hanwang（汉王）** 主题和 **Huoshao（火烧）** 插件内容。
+一个用于展示、发布和下载 WordPress 主题与插件的中文 WordPress 主题。功能结构参考主题展示/数字下载网站，页面设计、代码与文案独立实现。目前内置 **Wayu（蛙鱼）**、**Hanwang（汉王）** 主题，以及 **Huoshao（火烧）**、**Hancode（彭城汉码）** 插件内容。
 
-- 主题版本：1.1.0
+- 主题版本：1.2.0
 - WordPress：6.0+
 - PHP：7.4+
 - 前端依赖：无第三方 CSS、字体或 JavaScript 库
@@ -51,7 +51,7 @@
 首次启用时会自动创建：
 
 - `Wayu（蛙鱼）`与`Hanwang（汉王）`主题，包含版本、GitHub、Releases、功能和环境信息
-- `Huoshao（火烧）`插件及优化/开发分类
+- `Huoshao（火烧）`与`Hancode（彭城汉码）`插件及各自分类
 - `Wayu 安装与使用指南`文档
 - `我的账户`页面
 - 首页、主题、插件、Wayu 和文档中心组成的主导航（仅在尚未分配主导航时创建）
@@ -121,6 +121,7 @@ git push origin v1.0.0
 - Hanwang 详情：`/themes/hanwang/`
 - 插件目录：`/plugins/`
 - Huoshao 详情：`/plugins/huoshao/`
+- Hancode 详情：`/plugins/hancode/`
 - 文档中心：`/docs/`
 - 账户中心：`/account/`
 

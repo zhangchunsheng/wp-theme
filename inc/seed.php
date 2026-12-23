@@ -148,6 +148,26 @@ function lm_seed_content() {
 		)
 	);
 
+	lm_seed_product(
+		'lm_plugin',
+		'hancode',
+		array(
+			'title'         => 'Hancode（彭城汉码）',
+			'excerpt'       => 'WordPress 代码管理插件，支持多类型代码片段、条件逻辑、错误防护、短代码、代码库与生成器。',
+			'content'       => '<p>Hancode（彭城汉码）是一款 WordPress 代码管理插件，基于 Hancode 0.0.1 / Pengcheng 开发，用于集中管理全站脚本与可复用代码片段。</p><h2>多类型代码与插入位置</h2><p>支持 PHP、HTML、JavaScript、CSS、文本和通用代码片段，可插入全站页眉、正文开始位置和页脚，并设置执行位置、优先级和条件逻辑。</p><h2>安全的代码管理</h2><p>提供语法高亮、PHP 错误防护、安全模式和错误日志。短代码、分类标签、状态管理、导入导出及管理员工具栏信息帮助维护代码片段。</p><h2>代码库与生成工具</h2><p>内置代码片段库、代码生成器和 CSS 实时预览。前端源码位于 src/，使用 esbuild 构建，构建产物保持未压缩格式。</p><h2>迁移与兼容性</h2><p>迁移前请备份数据库并从原插件导出 JSON。停用原插件后导入代码片段，检查脚本、条件逻辑和设置，并将原通用短代码调整为 [hancode]。针对原插件编写的扩展或数据库脚本需要同步更新类名、hooks 和数据键。</p>',
+			'meta'          => array(
+				'version'        => '0.0.1', 'price' => '0',
+				'download_url'   => 'https://github.com/zhangchunsheng/wordpress-plugin-hancode/releases',
+				'repository_url' => 'https://github.com/zhangchunsheng/wordpress-plugin-hancode',
+				'docs_url'       => 'https://github.com/zhangchunsheng/wordpress-plugin-hancode#readme',
+				'wp_requires'    => '5.0+', 'php_requires' => '7.0+', 'license' => 'GPLv2 or later',
+				'features'       => "页眉与页脚脚本|管理全站页眉、正文开始位置和页脚输出。|layout\n多类型代码片段|支持 PHP、HTML、JavaScript、CSS、文本和通用代码。|code\n安全执行与错误防护|语法高亮、PHP 错误防护、安全模式及错误日志。|shield\n条件与执行顺序|配置自动插入位置、执行优先级和条件逻辑。|grid\n短代码与状态管理|提供短代码、分类标签、状态及导入导出工具。|tag\n代码库与生成器|内置代码片段库、代码生成器和 CSS 实时预览。|zap",
+				'changelog'      => '0.0.1||当前收录版本。完整版本说明请查看 GitHub Releases。',
+			),
+			'category'      => '代码管理', 'category_slug' => 'code-snippets', 'image' => 'hancode-preview.png',
+		)
+	);
+
 	$doc = get_page_by_path( 'wayu-installation', OBJECT, 'lm_doc' );
 	if ( ! $doc ) {
 		$doc_id = wp_insert_post(

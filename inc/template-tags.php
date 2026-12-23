@@ -33,7 +33,7 @@ function lm_get_theme_image_url( $post_id, $size = 'lm-theme-card' ) {
 		return $image;
 	}
 	$post = get_post( $post_id );
-	$images = array( 'wayu' => 'wayu-preview.png', 'hanwang' => 'hanwang-preview.jpg', 'huoshao' => 'huoshao-preview.png' );
+	$images = array( 'wayu' => 'wayu-preview.png', 'hanwang' => 'hanwang-preview.jpg', 'huoshao' => 'huoshao-preview.png', 'hancode' => 'hancode-preview.png' );
 	if ( $post && isset( $images[ $post->post_name ] ) && file_exists( LUOMOR_DIR . '/assets/images/' . $images[ $post->post_name ] ) ) {
 		return LUOMOR_URI . '/assets/images/' . $images[ $post->post_name ];
 	}
