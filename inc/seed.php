@@ -129,6 +129,26 @@ function lm_seed_content() {
 	);
 
 	lm_seed_product(
+		'lm_theme',
+		'navhub',
+		array(
+			'title'         => 'NavHub',
+			'excerpt'       => 'WordPress 网址导航主题，支持网址内容管理、两级分类、自动 favicon、图标配置与现代化首页。',
+			'content'       => '<p>NavHub 是一款 WordPress 网址导航主题，通过“网址”内容类型组织站点，以分类导航和搜索帮助访客找到常用网站。</p><h2>网址与分类管理</h2><p>在 WordPress 后台的“网址”文章类型下添加内容。分类最多使用两级，父级分类用于组织子分类，不建议直接在父级中添加网址。</p><h2>站点图标与菜单样式</h2><p>网址图片不是必填项，未上传图片时主题可自动获取目标站点的 favicon。导航菜单标题前的图标可在分类图像描述中按 Font Awesome 样式配置。</p><h2>现代化首页</h2><p>主题首页使用 Vue、Vite 和 Tailwind CSS，项目提供在线演示站，可在安装前查看实际导航与搜索体验。</p><h2>安装与固定链接</h2><p>安装前确认 WordPress 伪静态环境，并按服务器类型配置 Nginx 或 Apache 规则。启用主题后，如自定义链接返回 404，请在“设置 → 固定链接”中重新保存一次。</p>',
+			'meta'          => array(
+				'version'        => '0.0.1', 'price' => '0', 'demo_url' => 'https://nav.luomor.com/',
+				'download_url'   => 'https://github.com/zhangchunsheng/NavHub/releases',
+				'repository_url' => 'https://github.com/zhangchunsheng/NavHub',
+				'docs_url'       => 'https://github.com/zhangchunsheng/NavHub#readme',
+				'wp_requires'    => '6.0+', 'php_requires' => '5.6+', 'license' => '见项目声明',
+				'features'       => "网址导航内容|通过“网址”文章类型发布与管理导航站点。|grid\n两级分类结构|支持最多两级分类，父级分类用于组织内容。|layout\n自动站点图标|未上传网址图片时可自动获取目标站点 favicon。|external\n分类图标设置|可在分类图像描述中配置 Font Awesome 图标。|palette\n现代化首页构建|首页使用 Vue、Vite 与 Tailwind CSS。|code\n伪静态配置说明|提供 Nginx、Apache 与固定链接设置指南。|refresh",
+				'changelog'      => '0.0.1||当前收录版本。完整更新记录请查看 GitHub Releases。',
+			),
+			'category'      => '网址导航', 'category_slug' => 'navigation', 'image' => 'navhub-preview.jpg',
+		)
+	);
+
+	lm_seed_product(
 		'lm_plugin',
 		'huoshao',
 		array(

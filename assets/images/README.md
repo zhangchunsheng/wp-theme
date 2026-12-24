@@ -13,6 +13,12 @@
 - 原项目：Hanwang（汉王），许可信息以项目仓库为准。
 - 处理：保留原始 1200×900 JPEG，用于主题卡片和详情预览。
 
+## `navhub-preview.jpg`
+
+- 来源：NavHub 项目 README 中的 https://nav-web.luomor.com/luomor-nav.screenshot.jpg
+- 原项目：https://github.com/zhangchunsheng/NavHub，许可信息以项目声明为准。
+- 处理：将 1920×993 原图等比缩放并添加浅色上下留白，生成 1200×900 JPEG，保留完整导航界面。
+
 ## `huoshao-preview.svg` 与 `huoshao-preview.png`
 
 烙馍主题为 Huoshao（火烧）制作的原创后台示意图，不代表插件真实后台截图。PNG 为 880×660。
